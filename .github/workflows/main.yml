@@ -18,4 +18,4 @@ jobs:
           cx_tenant: ast_demo_anz
           base_uri: https://anz.ast.checkmarx.net
           cx_client_id: ${{ secrets.CLIENTID }}
-          cx_client_secret: ${{ CX_CLIENT_SECRET }}
+          cx_client_secret: ${{ secrets.CX_CLIENT_SECRET }}
