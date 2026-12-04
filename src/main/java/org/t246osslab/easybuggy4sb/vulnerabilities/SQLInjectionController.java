@@ -54,7 +54,8 @@ public class SQLInjectionController extends AbstractController {
 	}
 
 	private List<User> selectUsers(String name, String password) {
-		String sql = "SELECT  name, secret from USERS where name='"+ name + "' or password='"+ password + "'" ;
+		// Parameterized query: user input is bound as data, never parsed as SQL.
+		String sql = "SELECT  name, secret from USERS where name=? or password=?";
 		return jdbcTemplate.query(sql, new RowMapper<User>() {
                     public User mapRow(ResultSet rs, int rowNum) throws SQLException {
                         User user = new User();
@@ -62,6 +63,6 @@ public class SQLInjectionController extends AbstractController {
                         user.setSecret(rs.getString("secret"));
                         return user;
                     }
-				});
+				}, name, password);
 	}
 }
